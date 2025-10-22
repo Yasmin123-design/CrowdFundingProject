@@ -1,0 +1,12 @@
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\bin\Debug\net8.0\Crowdfunding.Domain.deps.json
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\bin\Debug\net8.0\Crowdfunding.Domain.dll
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\bin\Debug\net8.0\Crowdfunding.Domain.pdb
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\Debug\net8.0\Crowdfunding.Domain.csproj.AssemblyReference.cache
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\Debug\net8.0\Crowdfunding.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\Debug\net8.0\Crowdfunding.Domain.AssemblyInfoInputs.cache
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\Debug\net8.0\Crowdfunding.Domain.AssemblyInfo.cs
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\Debug\net8.0\Crowdfunding.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\Debug\net8.0\Crowdfunding.Domain.dll
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\Debug\net8.0\refint\Crowdfunding.Domain.dll
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\Debug\net8.0\Crowdfunding.Domain.pdb
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\Debug\net8.0\ref\Crowdfunding.Domain.dll

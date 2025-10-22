@@ -1,0 +1,15 @@
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\bin\Debug\net8.0\Crowdfunding.Application.deps.json
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\bin\Debug\net8.0\Crowdfunding.Application.dll
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\bin\Debug\net8.0\Crowdfunding.Application.pdb
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\bin\Debug\net8.0\Crowdfunding.Domain.dll
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\bin\Debug\net8.0\Crowdfunding.Domain.pdb
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\Crowdfunding.Application.csproj.AssemblyReference.cache
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\Crowdfunding.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\Crowdfunding.Application.AssemblyInfoInputs.cache
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\Crowdfunding.Application.AssemblyInfo.cs
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\Crowdfunding.Application.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\Crowdfun.8AE47AD5.Up2Date
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\Crowdfunding.Application.dll
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\refint\Crowdfunding.Application.dll
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\Crowdfunding.Application.pdb
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\ref\Crowdfunding.Application.dll

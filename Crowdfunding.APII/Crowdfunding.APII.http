@@ -1,0 +1,6 @@
+@Crowdfunding.APII_HostAddress = http://localhost:5169
+
+GET {{Crowdfunding.APII_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
