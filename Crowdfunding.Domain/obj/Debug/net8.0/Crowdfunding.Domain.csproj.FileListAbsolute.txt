@@ -10,3 +10,4 @@ C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\D
 C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\Debug\net8.0\refint\Crowdfunding.Domain.dll
 C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\Debug\net8.0\Crowdfunding.Domain.pdb
 C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\Debug\net8.0\ref\Crowdfunding.Domain.dll
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Domain\obj\Debug\net8.0\Crowdfunding.Domain.sourcelink.json

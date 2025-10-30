@@ -1,4 +1,4 @@
-﻿
+﻿using Crowdfunding.Domain.Enums;
 
 namespace Crowdfunding.Application.DTOs.CampaignDtos
 {
@@ -11,8 +11,9 @@ namespace Crowdfunding.Application.DTOs.CampaignDtos
         public decimal CurrentAmount { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
-        public string Status { get; set; }
+        public CampaignStatus Status { get; set; }
         public string? OwnerId { get; set; }
         public string? OwnerName { get; set; }
+        public string Image { get; set; }
     }
 }

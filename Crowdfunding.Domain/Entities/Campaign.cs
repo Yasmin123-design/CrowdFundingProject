@@ -10,6 +10,7 @@ namespace Crowdfunding_Platform.Models
         [Required, MaxLength(200)]
         public string Title { get; set; }
 
+        public string Image { get; set; }
         [Required, MaxLength(2000)]
         public string Description { get; set; }
 
@@ -21,7 +22,7 @@ namespace Crowdfunding_Platform.Models
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
 
-        public CampaignStatus Status { get; set; } 
+        public CampaignStatus Status { get; set; } = CampaignStatus.pendding;
         public string? OwnerId { get; set; }
         public ApplicationUser? Owner { get; set; }
 

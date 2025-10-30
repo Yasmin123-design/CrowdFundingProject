@@ -1,5 +1,7 @@
 ﻿
 
+using Microsoft.AspNetCore.Http;
+
 namespace Crowdfunding.Application.DTOs.CampaignDtos
 {
     public class CreateCampaignDto
@@ -9,5 +11,7 @@ namespace Crowdfunding.Application.DTOs.CampaignDtos
         public decimal GoalAmount { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
+        public IFormFile Image { get; set; } 
+
     }
 }

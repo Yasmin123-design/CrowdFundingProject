@@ -17,6 +17,7 @@ namespace Crowdfunding.Application.DependencyInjection
             services.AddScoped<IPledgeService, PledgeService>();
             services.AddScoped<ITransactionService, TransactionService>();
             services.AddScoped<IAdminService, AdminService>();
+            services.AddScoped<IOwnerService, OwnerService>();
 
             return services;
         }

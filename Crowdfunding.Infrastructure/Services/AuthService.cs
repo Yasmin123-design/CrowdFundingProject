@@ -124,14 +124,14 @@ namespace Crowdfunding.Infrastructure.Services
         }
     
 
-    public async Task<(bool Succeeded, string Message)> ForgetPasswordAsync(ForgetPasswordDto dto)
+        public async Task<(bool Succeeded, string Message)> ForgetPasswordAsync(ForgetPasswordDto dto)
         {
             var user = await _userManager.FindByEmailAsync(dto.Email);
             if (user == null)
                 return (false, "User not found.");
 
             var token = await _userManager.GeneratePasswordResetTokenAsync(user);
-            var resetLink = $"{_configuration["Jwt:Audience"]}/reset-password?email={user.Email}&token={Uri.EscapeDataString(token)}";
+            var resetLink = $"{_configuration["Jwt:Audience"]}/auth/reset-password?email={user.Email}&token={Uri.EscapeDataString(token)}";
 
             await _emailSender.SendEmailAsync(user.Email, "Reset Your Password",
                 $"<p>Click the link below to reset your password:</p><a href='{resetLink}'>Reset Password</a>");
@@ -149,6 +149,44 @@ namespace Crowdfunding.Infrastructure.Services
                 return (false, string.Join(", ", result.Errors.Select(e => e.Description)));
 
             return (true, "Password reset successful.");
+        }
+
+        public async Task<(bool Succeeded, UserProfileDto? Profile, string Message)> GetCurrentUserProfileAsync(string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+                return (false, null, "User not found");
+
+            var profile = _mapper.Map<UserProfileDto>(user);
+            return (true, profile, "Profile retrieved successfully");
+        }
+
+        public async Task<(bool Succeeded, string Message)> UpdateUserProfileAsync(string userId, UpdateUserProfileDto dto)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+                return (false, "User not found");
+
+            _mapper.Map(dto, user);
+
+            var result = await _userManager.UpdateAsync(user);
+            if (!result.Succeeded)
+                return (false, string.Join("; ", result.Errors.Select(e => e.Description)));
+
+            return (true, "Profile updated successfully");
+        }
+
+        public async Task<(bool Succeeded, string Message)> ChangePasswordAsync(string userId, ChangePasswordDto dto)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+                return (false, "User not found");
+
+            var result = await _userManager.ChangePasswordAsync(user, dto.CurrentPassword, dto.NewPassword);
+            if (!result.Succeeded)
+                return (false, string.Join("; ", result.Errors.Select(e => e.Description)));
+
+            return (true, "Password changed successfully");
         }
     }
 }

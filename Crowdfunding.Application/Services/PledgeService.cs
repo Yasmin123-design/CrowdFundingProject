@@ -7,6 +7,8 @@ using Crowdfunding.Application.Interfaces.Services;
 using Crowdfunding_Platform.Models;
 using Microsoft.Extensions.Configuration;
 using Stripe;
+using Stripe.Checkout;
+using System.Threading;
 
 namespace Crowdfunding.Application.Services
 {
@@ -70,46 +72,83 @@ namespace Crowdfunding.Application.Services
 
             if (campaign.CurrentAmount + dto.Amount > campaign.GoalAmount)
                 return (false, "The pledge amount exceeds the campaign goal.", null);
+            if (campaign.CurrentAmount + dto.Amount == campaign.GoalAmount)
+            {
+                campaign.Status = Domain.Enums.CampaignStatus.Completed;
+                _campaignRepo.UpdateAsync(campaign);
+            }
 
             await _repo.AddAsync(entity);
 
             var pledgeDto = _mapper.Map<PledgeDto>(entity);
-
             return (true, "Pledge created successfully.", pledgeDto);
         }
-
 
         public async Task<IEnumerable<PledgeDto>> GetByCampaignAsync(int campaignId)
         {
             var pledges = await _repo.GetByCampaignIdAsync(campaignId);
             return _mapper.Map<IEnumerable<PledgeDto>>(pledges);
         }
-        public async Task<string> InitiateStripePaymentAsync(int pledgeId)
+        public async Task<IEnumerable<PledgeWithCampaignDto>> GetByBackerIdAsync(string backerId)
+        {
+            var pledges = await _repo.GetByBackerIdAsync(backerId);
+            return _mapper.Map<IEnumerable<PledgeWithCampaignDto>>(pledges);
+        }
+
+        public async Task<BackerStatsDto> GetBackerStatsByBackerIdAsync(string backerId)
+        {
+            var pledges = await _repo.GetByBackerIdAsync(backerId);
+            return new BackerStatsDto
+            {
+                TotalDonations = pledges.Sum(p => p.Amount),
+                SupportedCampaigns =  pledges.Select(p => p.CampaignId).Distinct().Count(),
+                LargestDonation =  pledges.Max(p => p.Amount),
+                LastDonationDate =  pledges.Max(p => p.PledgeDate)
+            };
+        }
+        public async Task<object> InitiateStripePaymentAsync(int pledgeId)
         {
             var pledge = await _repo.GetByIdAsync(pledgeId);
             if (pledge == null) throw new Exception("Pledge not found.");
 
             StripeConfiguration.ApiKey = _config["Stripe:SecretKey"];
 
-            var options = new PaymentIntentCreateOptions
+            var options = new SessionCreateOptions
             {
-                Amount = (long)(pledge.Amount * 100), 
-                Currency = "usd",
-                Metadata = new Dictionary<string, string>
+                PaymentMethodTypes = new List<string> { "card" },
+                LineItems = new List<SessionLineItemOptions>
+        {
+            new SessionLineItemOptions
+            {
+                PriceData = new SessionLineItemPriceDataOptions
                 {
-                    { "PledgeId", pledge.Id.ToString() }
-                }
+                    Currency = "usd",
+                    UnitAmount = (long)(pledge.Amount * 100),
+                    ProductData = new SessionLineItemPriceDataProductDataOptions
+                    {
+                        Name = "Donation for Campaign"
+                    }
+                },
+                Quantity = 1
+            }
+        },
+                Mode = "payment",
+                SuccessUrl = "http://localhost:4200/success?session_id={CHECKOUT_SESSION_ID}",
+                CancelUrl = "http://localhost:4200/cancel",
             };
 
-            var service = new PaymentIntentService();
-            var paymentIntent = await service.CreateAsync(options);
+            var service = new SessionService();
+            var session = await service.CreateAsync(options);
 
-            pledge.PaymentIntentId = paymentIntent.Id;
+            pledge.PaymentIntentId = session.Id;
             await _repo.UpdateAsync(pledge);
 
-            return paymentIntent.ClientSecret;
+            return new
+            {
+                url = session.Url,
+                sessionId = session.Id
+            };
         }
-
         public async Task<bool> ConfirmPaymentAsync(string paymentIntentId)
         {
             var pledge = await _repo.FirstOrDefaultAsync(p => p.PaymentIntentId == paymentIntentId);

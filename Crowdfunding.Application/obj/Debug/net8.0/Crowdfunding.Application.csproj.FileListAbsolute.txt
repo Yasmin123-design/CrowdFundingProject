@@ -13,3 +13,4 @@ C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\
 C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\refint\Crowdfunding.Application.dll
 C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\Crowdfunding.Application.pdb
 C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\ref\Crowdfunding.Application.dll
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Application\obj\Debug\net8.0\Crowdfunding.Application.sourcelink.json

@@ -48,6 +48,22 @@ namespace Crowdfunding.APII.Controllers
             return Ok(pledges);
         }
 
+        [HttpGet("pledgeswithcampaign")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Backer")]
+        public async Task<IActionResult> GetPlegesWithCampaignByBackerId()
+        {
+            var backerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var pledgeswithcampaigns = await _pledgeService.GetByBackerIdAsync(backerId);
+            return Ok(pledgeswithcampaigns);
+        }
+        [HttpGet("infofordashboardforbacker")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Backer")]
+        public async Task<IActionResult> DashboardBacker()
+        {
+            var backerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var infofordashboardbacker = await _pledgeService.GetBackerStatsByBackerIdAsync(backerId);
+            return Ok(infofordashboardbacker);
+        }
         [HttpPost("{id}/pay")]
         [Authorize(AuthenticationSchemes = "Bearer", Roles = "Backer")]
         public async Task<IActionResult> Pay(int id)

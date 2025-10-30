@@ -8,7 +8,6 @@ namespace Crowdfunding_Platform.Models
 
         [Required]
         public decimal Amount { get; set; }
-
         public DateTime PledgeDate { get; set; } = DateTime.UtcNow;
         public bool IsPaid { get; set; } = false;
         public string? PaymentIntentId { get; set; }

@@ -25,9 +25,9 @@ namespace Crowdfunding_Platform.Services
             _userManager = userManager;
         }
 
-        public async Task<IEnumerable<CampaignDto>> GetAllAsync()
+        public async Task<IEnumerable<CampaignDto>> GetAllActiveCampaignsForBackerAsync()
         {
-            var items = await _repo.GetAllAsync();
+            var items = await _repo.GetActiveCampaignsWithOwnerForBackerAsync();
             return _mapper.Map<IEnumerable<CampaignDto>>(items);
         }
 
@@ -48,14 +48,27 @@ namespace Crowdfunding_Platform.Services
 
             var campaign = _mapper.Map<Campaign>(dto);
             campaign.OwnerId = ownerId;
-            campaign.Status = CampaignStatus.Active;
+            campaign.Status = CampaignStatus.pendding;
             campaign.StartDate = DateTime.UtcNow;
+
+            if (dto.Image != null)
+            {
+                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(dto.Image.FileName)}";
+                var filePath = Path.Combine("wwwroot/images/campaigns", fileName);
+
+                Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await dto.Image.CopyToAsync(stream);
+                }
+
+                campaign.Image = $"/images/campaigns/{fileName}";
+            }
 
             await _repo.AddAsync(campaign);
 
             return _mapper.Map<CampaignDto>(campaign);
         }
-
 
         public async Task<bool> UpdateAsync(int id, UpdateCampaignDto dto, string ownerId)
         {
@@ -65,11 +78,36 @@ namespace Crowdfunding_Platform.Services
             if (existing.OwnerId != ownerId)
                 throw new UnauthorizedAccessException("You are not allowed to edit this campaign.");
 
-            _mapper.Map(dto, existing);
+            existing.Title = dto.Title;
+            existing.Description = dto.Description;
+            existing.GoalAmount = dto.GoalAmount;
+            existing.StartDate = dto.StartDate;
+            existing.EndDate = dto.EndDate;
+
+            if (dto.Image != null)
+            {
+                if (!string.IsNullOrEmpty(existing.Image))
+                {
+                    var oldPath = Path.Combine("wwwroot", existing.Image.TrimStart('/'));
+                    if (File.Exists(oldPath))
+                        File.Delete(oldPath);
+                }
+
+                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(dto.Image.FileName)}";
+                var filePath = Path.Combine("wwwroot/images/campaigns", fileName);
+
+                Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await dto.Image.CopyToAsync(stream);
+                }
+
+                existing.Image = $"/images/campaigns/{fileName}";
+            }
+
             await _repo.UpdateAsync(existing);
             return true;
         }
-
 
         public async Task<bool> DeleteAsync(int id)
         {
@@ -78,15 +116,10 @@ namespace Crowdfunding_Platform.Services
             await _repo.DeleteAsync(existing);
             return true;
         }
-        public async Task<IEnumerable<CampaignDto>> GetActiveCampaignsAsync()
-        {
-            var campaigns = await _repo.GetActiveCampaignsAsync();
-            return _mapper.Map<IEnumerable<CampaignDto>>(campaigns);
-        }
 
         public async Task<IEnumerable<CampaignDto>> GetByOwnerIdAsync(string ownerId)
         {
-            var campaigns = await _repo.GetByOwnerIdAsync(ownerId);
+            var campaigns = await _repo.GetActiceCampaignForOwnerByOwnerIdAsync(ownerId);
             return _mapper.Map<IEnumerable<CampaignDto>>(campaigns);
         }
     }

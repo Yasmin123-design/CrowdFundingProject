@@ -10,6 +10,14 @@ namespace Crowdfunding.Infrastructure.Repositories
     {
         public TransactionRepository(CrowdfundingContext context) : base(context) { }
 
+        public async Task<IEnumerable<Transaction>> GetAllTransactionsForAdmin()
+        {
+            return await _context.Transactions
+                .Include(x => x.Pledge)
+                .ThenInclude(x => x.Backer)
+                .ToListAsync();
+        }
+
         public async Task<IEnumerable<Transaction>> GetByPledgeIdAsync(int pledgeId)
         {
             return await _context.Transactions

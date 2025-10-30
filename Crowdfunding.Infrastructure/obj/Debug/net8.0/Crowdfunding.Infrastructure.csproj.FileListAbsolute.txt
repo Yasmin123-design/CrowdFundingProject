@@ -17,3 +17,4 @@ C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Infrastructu
 C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Infrastructure\obj\Debug\net8.0\ref\Crowdfunding.Infrastructure.dll
 C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Infrastructure\bin\Debug\net8.0\Crowdfunding.Infrastructure.runtimeconfig.json
 C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Infrastructure\obj\Debug\net8.0\Crowdfunding.Infrastructure.genruntimeconfig.cache
+C:\Users\Lenovo\source\repos\Api\Crowdfunding Platform\Crowdfunding.Infrastructure\obj\Debug\net8.0\Crowdfunding.Infrastructure.sourcelink.json

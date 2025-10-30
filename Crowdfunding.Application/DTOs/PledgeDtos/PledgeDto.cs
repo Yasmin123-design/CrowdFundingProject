@@ -1,5 +1,7 @@
 ﻿
 
+using Microsoft.AspNetCore.Http;
+
 namespace Crowdfunding.Application.DTOs.PledgeDtos
 {
     public class PledgeDto
@@ -9,5 +11,8 @@ namespace Crowdfunding.Application.DTOs.PledgeDtos
         public DateTime PledgeDate { get; set; }
         public int? CampaignId { get; set; }
         public string BackerId { get; set; }
+        public string? BackerName { get; set; }  
+        public string? BackerEmail { get; set; }
+
     }
 }

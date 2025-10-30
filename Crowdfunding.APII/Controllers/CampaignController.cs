@@ -13,23 +13,19 @@ namespace Crowdfunding.APII.Controllers
     {
 
         private readonly ICampaignService _campaignService;
+        private readonly IAdminService _adminService;
 
-        public CampaignController(ICampaignService campaignService)
+        public CampaignController(ICampaignService campaignService,IAdminService adminService)
         {
             _campaignService = campaignService;
+            _adminService = adminService;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
-        {
-            var campaigns = await _campaignService.GetAllAsync();
-            return Ok(campaigns);
-        }
 
         [HttpGet("active")]
         public async Task<IActionResult> GetActive()
         {
-            var campaigns = await _campaignService.GetActiveCampaignsAsync();
+            var campaigns = await _campaignService.GetAllActiveCampaignsForBackerAsync();
             return Ok(campaigns);
         }
 
@@ -50,7 +46,7 @@ namespace Crowdfunding.APII.Controllers
 
         [HttpPost]
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "CampaignOwner")]
-        public async Task<IActionResult> Create([FromBody] CreateCampaignDto dto)
+        public async Task<IActionResult> Create([FromForm] CreateCampaignDto dto)
         {
             string ownerId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (ownerId == null)
@@ -74,7 +70,7 @@ namespace Crowdfunding.APII.Controllers
 
         [HttpPut("{id}")]
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "CampaignOwner")]
-        public async Task<IActionResult> Update(int id, [FromBody] UpdateCampaignDto dto)
+        public async Task<IActionResult> Update(int id, [FromForm] UpdateCampaignDto dto)
         {
             string ownerId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (ownerId == null)
@@ -94,6 +90,15 @@ namespace Crowdfunding.APII.Controllers
             }
         }
 
+        [HttpDelete("{campaignId}")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "CampaignOwner,Admin")]
+
+        public async Task<IActionResult> DeleteCampaign(int campaignId)
+        {
+            var result = await _adminService.DeleteCampaignAsync(campaignId);
+            if (!result.Success) return NotFound(result.Message);
+            return Ok(result.Message);
+        }
     }
 }
 

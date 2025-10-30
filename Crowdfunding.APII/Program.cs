@@ -23,6 +23,17 @@ namespace Crowdfunding.APII
             builder.Services.AddInfrastructure(builder.Configuration);
             builder.Services.AddAutoMapper(typeof(AutoMapperProfile));
             builder.Services.AddApplicationServices();
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAngularApp",
+                    policy =>
+                    {
+                        policy.WithOrigins("http://localhost:4200") 
+                              .AllowAnyHeader()
+                              .AllowAnyMethod()
+                              .AllowCredentials();
+                    });
+            });
             builder.Services.AddAuthentication(options =>
             {
                 options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -45,6 +56,8 @@ namespace Crowdfunding.APII
     };
 });
             var app = builder.Build();
+            app.UseStaticFiles();
+            app.UseCors("AllowAngularApp");
 
             using (var scope = app.Services.CreateScope())
             {
